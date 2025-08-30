@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHOLESALE - Manage Product</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .rounded-full{
+            width: 40px;
+        }
+        .sidebar {
+            background-color: #212529;
+            color: white;
+            width: 256px;
+        }
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+             display: flex; 
+            flex-direction: column;
+            overflow-y: auto; 
+            height: 100vh;
+        }
+        tr:hover{
+            background-color: #F9FAFB;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen font-sans antialiased text-gray-700">
+
+    <div class="sidebar flex flex-col p-4">
+        <div>
+            <div class="flex items-center space-x-2 mb-8">
+                <img src="./logo.png" alt="Logo" class="rounded-full">
+                <span class="text-xl font-bold">Angele Alyele</span>
+            </div>
+            <div class="flex items-center space-x-4 p-2 rounded-md mb-8">
+                <img src="./img.jpg" alt="Abu Johan" class="rounded-full">
+                <div>
+                    <h4 class="font-bold text-sm">Luffy Bekey</h4>
+                    <div class="flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span class="text-xs text-green-500">Online</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="space-y-1">
+                <a href="#" id="DashboardBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </a>
+                <div class="relative">
+                    <a href="#" id="product-toggle" class="flex items-center justify-between p-2 rounded-md bg-gray-700 text-blue-300 transition">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-box"></i>
+                            <span>Product</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                    </a>
+                    <div id="product-submenu" class="ml-4 mt-1 space-y-1">
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Product</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md bg-blue-500 text-white hover:bg-blue-600 transition">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <span>Manage Product</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="#" id="customerBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customer</span>
+                </a>
+                <a href="#" id="category-toggle" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Category</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Supplier</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span>Purchase</span>
+                </a>
+                <a href="#" id="stockBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Stock</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span>Accounts</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="main-content flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fa-solid fa-bars text-xl cursor-pointer"></i>
+                <h2 class="text-xl font-bold">Manage Product</h2>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-500">
+                <div class="flex items-center space-x-2 text-sm">
+                    <a href="#" class="hover:text-blue-500"><i class="fa-solid fa-home"></i> Home</a>
+                    <span>/</span>
+                    <a href="#" class="hover:text-blue-500">Product</a>
+                    <span>/</span>
+                    <span class="text-gray-900">Manage Product</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-6">
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-box text-2xl text-blue-500"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Manage Product</h3>
+                </div>
+                <p class="text-gray-500 text-sm mb-6">Manage your product</p>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700 font-medium">Product Name:</span>
+                    <input type="text" id="productSearch" placeholder="Jennys T-Shirt(JT-101)" class="border rounded px-4 py-2 w-64">
+                    <button id="searchButton" class="bg-blue-500 text-white px-6 py-2 rounded font-bold hover:bg-blue-600 transition">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>Search
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-clipboard-list text-2xl text-blue-500"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Manage Product</h3>
+                </div>
+                <div class="flex justify-end items-center mb-4 space-x-2">
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Copy</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">CSV</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Excel</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">PDF</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Print</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead>
+                            <tr class="bg-gray-100 text-left">
+                                <th class="py-2 px-4 border-b">SL. <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Product Name <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Product Model <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Cartoon Quantity <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Supplier Name <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Price <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Supplier Price <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Images <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Action <i class="fa-solid fa-sort text-gray-400"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">1</td>
+                                <td class="py-2 px-4 border-b">Jennys T-Shirt</td>
+                                <td class="py-2 px-4 border-b">JT-101</td>
+                                <td class="py-2 px-4 border-b">100</td>
+                                <td class="py-2 px-4 border-b">Ziku Mian</td>
+                                <td class="py-2 px-4 border-b">$ 5000</td>
+                                <td class="py-2 px-4 border-b">$ 4500</td>
+                                <td class="py-2 px-4 border-b"><img src="https://placehold.co/40x40/cccccc/000000?text=img1" alt="Product Image" class="w-10 h-10 object-cover"></td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white p-2 rounded"><i class="fa-solid fa-eye"></i></button>
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"><div id="edit-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden flex justify-center items-center">
+  <div class="bg-white p-6 rounded-lg shadow-xl w-1/3">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold text-gray-800">Edit Product</h3>
+      <button id="close-modal-btn" class="text-gray-500 hover:text-gray-800">&times;</button>
+    </div>
+    <form id="edit-product-form" class="space-y-4">
+      <div>
+        <label for="edit-sl" class="block text-sm font-medium text-gray-700">SL.</label>
+        <input type="text" id="edit-sl" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" readonly>
+      </div>
+      <div>
+        <label for="edit-name" class="block text-sm font-medium text-gray-700">Product Name</label>
+        <input type="text" id="edit-name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div>
+        <label for="edit-model" class="block text-sm font-medium text-gray-700">Product Model</label>
+        <input type="text" id="edit-model" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div>
+        <label for="edit-cartoon-qty" class="block text-sm font-medium text-gray-700">Cartoon Quantity</label>
+        <input type="number" id="edit-cartoon-qty" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div>
+        <label for="edit-supplier" class="block text-sm font-medium text-gray-700">Supplier Name</label>
+        <input type="text" id="edit-supplier" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div>
+        <label for="edit-price" class="block text-sm font-medium text-gray-700">Price</label>
+        <input type="number" id="edit-price" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div>
+        <label for="edit-supplier-price" class="block text-sm font-medium text-gray-700">Supplier Price</label>
+        <input type="number" id="edit-supplier-price" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+      </div>
+      <div class="flex justify-end space-x-2 mt-4">
+        <button type="button" id="cancel-edit-btn" class="bg-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-400">Cancel</button>
+        <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">2</td>
+                                <td class="py-2 px-4 border-b">Calculator</td>
+                                <td class="py-2 px-4 border-b">FGT678</td>
+                                <td class="py-2 px-4 border-b">5</td>
+                                <td class="py-2 px-4 border-b">Ziku Mian</td>
+                                <td class="py-2 px-4 border-b">$ 45</td>
+                                <td class="py-2 px-4 border-b">$ 40</td>
+                                <td class="py-2 px-4 border-b"><img src="https://placehold.co/40x40/cccccc/000000?text=img2" alt="Product Image" class="w-10 h-10 object-cover"></td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white p-2 rounded"><i class="fa-solid fa-eye"></i></button>
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">3</td>
+                                <td class="py-2 px-4 border-b">Mobiles</td>
+                                <td class="py-2 px-4 border-b">0986</td>
+                                <td class="py-2 px-4 border-b">5</td>
+                                <td class="py-2 px-4 border-b">Ziku Mian</td>
+                                <td class="py-2 px-4 border-b">$ 400</td>
+                                <td class="py-2 px-4 border-b">$ 350</td>
+                                <td class="py-2 px-4 border-b"><img src="https://placehold.co/40x40/cccccc/000000?text=img3" alt="Product Image" class="w-10 h-10 object-cover"></td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white p-2 rounded"><i class="fa-solid fa-eye"></i></button>
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">4</td>
+                                <td class="py-2 px-4 border-b">Moneybag</td>
+                                <td class="py-2 px-4 border-b">3422</td>
+                                <td class="py-2 px-4 border-b">10</td>
+                                <td class="py-2 px-4 border-b">Aditya Jetli</td>
+                                <td class="py-2 px-4 border-b">$ 50</td>
+                                <td class="py-2 px-4 border-b">$ 45</td>
+                                <td class="py-2 px-4 border-b"><img src="https://placehold.co/40x40/cccccc/000000?text=img4" alt="Product Image" class="w-10 h-10 object-cover"></td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-green-500 hover:bg-green-600 text-white p-2 rounded"><i class="fa-solid fa-eye"></i></button>
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- <div class="fixed bottom-8 right-8 flex flex-col space-y-2">
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const products = [
+                { sl: 1, name: 'Jennys T-Shirt', model: 'JT-101', cartoonQty: 100, supplier: 'Ziku Mian', price: 5000, supplierPrice: 4500, image: './img1.jfif' },
+                { sl: 2, name: 'Calculator', model: 'FGT678', cartoonQty: 5, supplier: 'Ziku Mian', price: 45, supplierPrice: 40, image: './calculator.jpg' },
+                { sl: 3, name: 'Mobiles', model: '0986', cartoonQty: 5, supplier: 'Ziku Mian', price: 400, supplierPrice: 350, image: 'https://placehold.co/40x40/cccccc/000000?text=img3' },
+                { sl: 4, name: 'Moneybag', model: '3422', cartoonQty: 10, supplier: 'Aditya Jetli', price: 50, supplierPrice: 45, image: 'https://placehold.co/40x40/cccccc/000000?text=img4' },
+            ];
+
+            const tableBody = document.getElementById('productTableBody');
+            const searchInput = document.getElementById('productSearch');
+            const productToggle = document.getElementById('product-toggle');
+            const productSubmenu = document.getElementById('product-submenu');
+
+           
+            function renderTable(data) {
+                tableBody.innerHTML = '';
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.dataset.id = item.sl;
+                    row.innerHTML = `
+                        <td class="py-2 px-4 border-b">${item.sl}</td>
+                        <td class="py-2 px-4 border-b">${item.name}</td>
+                        <td class="py-2 px-4 border-b">${item.model}</td>
+                        <td class="py-2 px-4 border-b">${item.cartoonQty}</td>
+                        <td class="py-2 px-4 border-b">${item.supplier}</td>
+                        <td class="py-2 px-4 border-b">$ ${item.price}</td>
+                        <td class="py-2 px-4 border-b">$ ${item.supplierPrice}</td>
+                        <td class="py-2 px-4 border-b"><img src="${item.image}" alt="Product Image" class="w-10 h-10 object-cover"></td>
+                        <td class="py-2 px-4 border-b flex space-x-2">
+                            <button class="bg-green-500 hover:bg-green-600 text-white p-2 rounded"><i class="fa-solid fa-eye"></i></button>
+                            <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                            <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            
+            searchInput.addEventListener('keyup', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                const filteredData = products.filter(item =>
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.model.toLowerCase().includes(searchTerm)
+                );
+                renderTable(filteredData);
+            });
+
+            
+            productToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                productSubmenu.classList.toggle('hidden');
+                const icon = productToggle.querySelector('i.fa-chevron-down');
+                icon.classList.toggle('rotate-180');
+            });
+
+            
+            tableBody.addEventListener('click', (e) => {
+                if (e.target.closest('.delete-btn')) {
+                    const row = e.target.closest('tr');
+                    if (confirm('Do you sure you want to delete?')) {
+                        row.remove();
+                    }
+                }
+            });
+
+            
+            renderTable(products);
+        });
+        document.getElementById("DashboardBtn").addEventListener("click", function () {
+            window.location.href = "Dashbaod.html";
+        });
+        document.getElementById("category-toggle").addEventListener("click", function () {
+      window.location.href = "Category.html";
+    });
+    document.getElementById("customerBtn").addEventListener("click", function () {
+            window.location.href = "customer.html";
+        });
+        document.getElementById("stockBtn").addEventListener("click", function () {
+            window.location.href = "stock.html";
+        });
+        
+    </script>
+</body>
+</html>

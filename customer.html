@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHOLESALE - Manage Customer</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* body {
+            font-family: Arial, sans-serif;
+        } */
+         .rounded-full{
+            width: 40px;
+            
+         }
+        .sidebar {
+            background-color: #212529;
+            color: white;
+            width: 256px;                    
+            height: 100vh;
+            /* overflow-y: auto;  */
+            position: sticky;
+            top: 0;          
+        }
+        .main-content {
+            flex: 1; 
+            display: flex; 
+            flex-direction: column;
+            overflow-y: auto; 
+            height: 100vh;
+        }
+            
+    </style>
+</head>
+<body class="flex min-h-screen font-sans antialiased text-gray-700">
+
+    <div class="sidebar flex flex-col p-4">
+        <div>
+            <div class="flex items-center space-x-2 mb-8">
+                <img src="./logo.png" alt="Logo" class="rounded-full">
+                <span class="text-xl font-bold">Angele Alyele</span>
+            </div>
+            <div class="flex items-center space-x-4 p-2 rounded-md mb-8">
+                <img src="./img.jpg" alt="Abu Johan" class="rounded-full">
+                <div>
+                    <h4 class="font-bold text-sm">Luffy Bekey</h4>
+                    <div class="flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span class="text-xs text-green-500">Online</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="space-y-1">
+                <a href="#" id="DashboardBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </a>
+                <a href="#" id="productBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Product</span>
+                </a>
+                <div class="relative">
+                    <a href="#" id="customer-toggle" class="flex items-center justify-between p-2 rounded-md bg-gray-700 transition text-blue-300">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Customer</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                    </a>
+                    <div id="customer-submenu" class="ml-8 mt-1 space-y-1">
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Add Customer</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md bg-blue-500 text-white hover:bg-blue-600 transition">
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            <span>Manage Customer</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>Credit Customer</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <span>Paid Customer</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="#" id="category-toggle" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Category</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Supplier</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span>Purchase</span>
+                </a>
+                <a href="#" id="stockBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Stock</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span>Accounts</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Report</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="main-content flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fa-solid fa-bars text-xl cursor-pointer"></i>
+                <h2 class="text-xl font-bold">Manage Customer</h2>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-500">
+                <div class="flex items-center space-x-2 text-sm">
+                    <a href="#" class="hover:text-blue-500"><i class="fa-solid fa-home"></i> Home</a>
+                    <span>/</span>
+                    <a href="#" class="hover:text-blue-500">Customer</a>
+                    <span>/</span>
+                    <span class="text-gray-900">Manage Customer</span>
+                </div>
+                <i class="fa-solid fa-cog text-xl"></i>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-6">
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-users text-2xl text-blue-500"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Manage Customer</h3>
+                </div>
+                <p class="text-gray-500 text-sm mb-6">Manage your customer</p>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700 font-medium">Customer Name:</span>
+                    <input type="text" id="customerSearch" placeholder="Johan Mir Boxitav" class="border rounded px-4 py-2 w-64">
+                    <button id="searchButton" class="bg-blue-500 text-white px-6 py-2 rounded font-bold hover:bg-blue-600 transition">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>Search
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-clipboard-list text-2xl text-blue-500"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Manage Customer</h3>
+                </div>
+                <div class="flex justify-end items-center mb-4 space-x-2">
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Copy</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">CSV</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Excel</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">PDF</button>
+                    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Print</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead>
+                            <tr class="bg-gray-100 text-left">
+                                <th class="py-2 px-4 border-b">SL. <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Customer Name <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Address <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Mobile <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Balance <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Action <i class="fa-solid fa-sort text-gray-400"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">1</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Dy heam</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">41213142134</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-303049984.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">2</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Ly Lin</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">12115732578</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-683045.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">3</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Abraham</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">019333145212</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-1000.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">4</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Jokerlean</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">41113965134</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-90.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">5</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Broker man</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">312213456</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-10000.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">6</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Zack Alex</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">991213456</td>
+                                <td class="py-2 px-4 border-b text-red-500 font-bold">$-1000.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">7</td>
+                                <td class="py-2 px-4 border-b text-blue-500">Mrimnoy Jahan</td>
+                                <td class="py-2 px-4 border-b">Korean</td>
+                                <td class="py-2 px-4 border-b">312221456</td>
+                                <td class="py-2 px-4 border-b text-green-500 font-bold">$0.00</td>
+                                <td class="py-2 px-4 border-b flex space-x-2">
+                                    <button class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="bg-red-500 hover:bg-red-600 text-white p-2 rounded delete-btn"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- <div class="fixed bottom-8 right-8">
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const customerToggle = document.getElementById('customer-toggle');
+            const customerSubmenu = document.getElementById('customer-submenu');
+            const searchInput = document.getElementById('customerSearch');
+            const searchButton = document.getElementById('searchButton');
+            const tableBody = document.getElementById('customerTableBody');
+
+            // Sidebar toggle functionality
+            customerToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                customerSubmenu.classList.toggle('hidden');
+                const icon = customerToggle.querySelector('i');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-right');
+            });
+
+            // Search functionality
+            function filterTable() {
+                const filter = searchInput.value.toLowerCase();
+                const rows = tableBody.getElementsByTagName('tr');
+
+                for (let i = 0; i < rows.length; i++) {
+                    const customerName = rows[i].getElementsByTagName('td')[1];
+                    if (customerName) {
+                        const textValue = customerName.textContent || customerName.innerText;
+                        if (textValue.toLowerCase().indexOf(filter) > -1) {
+                            rows[i].style.display = "";
+                        } else {
+                            rows[i].style.display = "none";
+                        }
+                    }
+                }
+            }
+
+            // Event listener for the search button
+            searchButton.addEventListener('click', filterTable);
+
+            // Event listener for the search input field (typing)
+            searchInput.addEventListener('keyup', filterTable);
+
+            // Delete functionality
+            tableBody.addEventListener('click', (e) => {
+                if (e.target.closest('.delete-btn')) {
+                    const row = e.target.closest('tr');
+                    if (confirm('Do you sure you want to delete?')) {
+                        row.remove();
+                    }
+                }
+            });
+        });
+        document.getElementById("DashboardBtn").addEventListener("click", function () {
+            window.location.href = "Dashbaod.html";
+        });
+        document.getElementById("category-toggle").addEventListener("click", function () {
+      window.location.href = "Category.html";
+    });
+    document.getElementById("productBtn").addEventListener("click", function () {
+            window.location.href = "product.html";
+        });
+        document.getElementById("stockBtn").addEventListener("click", function () {
+            window.location.href = "stock.html";
+        });
+    </script>
+</body>
+</html>

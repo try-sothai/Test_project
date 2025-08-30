@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ផ្ទាំងគ្រប់គ្រង</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>        
+        .rounded-full{
+            width: 40px;
+            
+         }       
+        .btn-blue {
+            background-color: #3b82f6; /* Blue 500 */
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem; /* rounded-md */
+        }
+        .btn-red {
+            background-color: #ef4444; /* Red 500 */
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem; /* rounded-md */
+        }
+        tr:hover{
+            background-color: #F9FAFB;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-700">
+
+    <div class="flex h-screen bg-gray-100">
+        
+        <div class="bg-gray-800 text-white w-64 flex flex-col justify-between p-4">
+            <div>
+                <div class="flex items-center space-x-2 mb-8">
+                    <img src="./logo.png" alt="Logo" class="rounded-full">
+                    <span class="text-xl font-bold">Angele Alyele</span>
+                </div>
+
+                <div class="flex items-center space-x-4 p-2 rounded-md mb-8">
+                    <img src="./img.jpg" alt="Abu Johan" class="rounded-full">
+                    <div>
+                        <h4 class="font-bold text-sm">Luffy Bekey</h4>
+                        <div class="flex items-center space-x-1">
+                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span class="text-xs text-green-500">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="space-y-1">
+                    <a href="#" id="DashboardBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Invoice</span>
+                    </a>
+                    <a href="#" id="productBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Product</span>
+                    </a>
+                    <a href="#" id="customerBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Customer</span>
+                    </a>
+                    <div class="relative">
+                        <a href="#" id="category-toggle" class="flex items-center justify-between p-2 rounded-md bg-gray-700 text-blue-300">
+                            <div class="flex items-center space-x-2">
+                                <i class="fa-solid fa-list-ul"></i>
+                                <span>Category</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-xs transform rotate-90 transition-transform duration-200"></i>
+                        </a>
+                        <div id="category-submenu" class="ml-8 mt-1 space-y-1">
+                            <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                                <i class="fa-solid fa-plus-circle"></i>
+                                <span>Add Category</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-2 p-2 rounded-md bg-blue-500 text-white hover:bg-blue-600 transition">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                                <span>Manage Category</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-truck"></i>
+                        <span>Supplier</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-shopping-cart"></i>
+                        <span>Purchase</span>
+                    </a>
+                    <a href="#" id="stockBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-warehouse"></i>
+                        <span>Stock</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <span>Accounts</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Report</span>
+                </a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <i class="fa-solid fa-bars text-xl cursor-pointer"></i>
+                    <h2 class="text-xl font-bold">Manage Category</h2>
+                </div>
+                <div class="flex items-center space-x-2 text-sm text-gray-500">
+                    <a href="#" class="hover:text-blue-500"><i class="fa-solid fa-home"></i> Home</a>
+                    <span>/</span>
+                    <a href="#" class="hover:text-blue-500">Category</a>
+                    <span>/</span>
+                    <span class="text-gray-900">Manage Category</span>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center space-x-2 border-b pb-4 mb-4">
+                        <i class="fa-solid fa-clipboard-list text-xl text-blue-500"></i>
+                        <div>
+                            <h3 class="text-lg font-bold">Manage Category</h3>
+                            <p class="text-sm text-gray-500">Manage your category</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4 space-y-4 md:space-y-0">
+                        <div class="flex items-center space-x-2">
+                            <span>Show</span>
+                            <select id="entries-dropdown" class="border rounded-md px-2 py-1">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                            <span>entries</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="bg-gray-200 px-3 py-1 rounded-md text-sm hover:bg-gray-300">Copy</button>
+                            <button class="bg-gray-200 px-3 py-1 rounded-md text-sm hover:bg-gray-300">CSV</button>
+                            <button class="bg-gray-200 px-3 py-1 rounded-md text-sm hover:bg-gray-300">Excel</button>
+                            <button class="bg-gray-200 px-3 py-1 rounded-md text-sm hover:bg-gray-300">PDF</button>
+                            <button class="bg-gray-200 px-3 py-1 rounded-md text-sm hover:bg-gray-300">Print</button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span>Search:</span>
+                            <input type="text" id="search-input" class="border rounded-md px-3 py-1" placeholder="Search...">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table id="category-table" class="min-w-full divide-y divide-gray-200 border">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        SL. <i class="fa-solid fa-sort ml-2"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Category Name <i class="fa-solid fa-sort ml-2"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Action <i class="fa-solid fa-sort ml-2"></i>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200 ">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- <div class="fixed bottom-8 right-8 flex flex-col space-y-2">
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // data model for table
+            const categories = [
+                { id: 1, name: 'T-Shirt' },
+                { id: 2, name: 'Pant' },
+                { id: 3, name: 'Shirt' },
+                { id: 4, name: 'Punjabi' },
+                { id: 5, name: 'iPhone 7' },
+                { id: 6, name: 'Samsung Galaxy Note 8' },
+                { id: 7, name: 'LG Laptop' },
+                { id: 8, name: 'Food' },
+            ];
+
+            const tableBody = document.querySelector('#category-table tbody');
+            const searchInput = document.getElementById('search-input');
+            const categoryToggle = document.getElementById('category-toggle');
+            const categorySubmenu = document.getElementById('category-submenu');
+
+            // Show data in table
+            function renderTable(data) {
+                tableBody.innerHTML = ''; // delete row
+                data.forEach((item, index) => {
+                    const row = document.createElement('tr');
+                    row.dataset.id = item.id; // add id for eazy delete
+                    row.innerHTML = `
+                        <td class="px-6 py-4 whitespace-nowrap">${index + 1}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${item.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <button class="btn-blue hover:bg-blue-600 mr-2"><i class="fa-solid fa-pencil"></i></button>
+                            <button class="btn-red hover:bg-red-600 delete-btn" data-id="${item.id}"><i class="fa-solid fa-trash-alt"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            // function search
+            searchInput.addEventListener('keyup', (event) => {
+                const searchTerm = event.target.value.toLowerCase();
+                const filteredData = categories.filter(item =>
+                    item.name.toLowerCase().includes(searchTerm)
+                );
+                renderTable(filteredData);
+            });
+
+            // open and clos
+            categoryToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                categorySubmenu.classList.toggle('hidden');
+                categoryToggle.querySelector('i.fa-chevron-right').classList.toggle('rotate-90');
+            });
+            
+            // delete row
+            tableBody.addEventListener('click', (e) => {
+                // check class 'delete-btn' 
+                if (e.target.closest('.delete-btn')) {
+                    const row = e.target.closest('tr');
+                    const categoryId = row.dataset.id;
+                    
+                    if (confirm('Do you sure you want to delete?')) {
+                        // delete out dom
+                        row.remove();                        
+                        // example: const updatedCategories = categories.filter(item => item.id != categoryId);
+                        // renderTable(updatedCategories);
+                    }
+                }
+            });
+
+            // show first data
+            renderTable(categories);
+        });
+        
+        document.getElementById("DashboardBtn").addEventListener("click", function () {
+            window.location.href = "Dashbaod.html";
+        });
+        document.getElementById("customerBtn").addEventListener("click", function () {
+            window.location.href = "customer.html";
+        });
+        document.getElementById("productBtn").addEventListener("click", function () {
+            window.location.href = "product.html";
+        });
+        document.getElementById("stockBtn").addEventListener("click", function () {
+            window.location.href = "stock.html";
+        });
+    </script>
+
+</body>
+</html>

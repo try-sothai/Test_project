@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .sidebar {
+            background-color: #212529;
+            color: white;
+            width: 256px;
+        }
+        .main-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            display: flex; 
+            flex-direction: column;
+            overflow-y: auto; 
+            height: 100vh;
+        }
+        .pagination a.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        .pagination a:hover {
+            background-color: #d1d5db;
+        }
+        tr:hover{
+            background-color: #F9FAFB;
+        }
+        .rounded-full{
+            width: 40px;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen font-sans antialiased text-gray-700">
+
+    <div class="sidebar flex flex-col p-4">
+        <div>
+            <div class="flex items-center space-x-2 mb-8">
+                <img src="./logo.png" alt="Logo" class="rounded-full">
+                <span class="text-xl font-bold">Angele Alyele</span>
+            </div>
+            <div class="flex items-center space-x-4 p-2 rounded-md mb-8">
+                <img src="./img.jpg" alt="Johan Doye" class="rounded-full">
+                <div>
+                    <h4 class="font-bold text-sm">Luffy Bekey</h4>
+                    <div class="flex items-center space-x-1">
+                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span class="text-xs text-green-500">Online</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="space-y-1">
+                <a href="#" id="DashboardBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Invoice</span>
+                </a>
+                <a href="#" id="productBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Product</span>
+                </a>
+                <a href="#" id="customerBtn" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Customer</span>
+                </a>
+                <a href="#" id="category-toggle" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>Category</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Supplier</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span>Purchase</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md bg-gray-700 text-blue-300 transition">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Stock</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded-md hover:bg-gray-700 transition">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                    <span>Accounts</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="main-content flex flex-col overflow-hidden">
+        <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <i class="fa-solid fa-bars text-xl cursor-pointer"></i>
+                <h2 class="text-xl font-bold">Stock Report (Supplier Wise)</h2>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-500">
+                <div class="flex items-center space-x-2 text-sm">
+                    <a href="#" class="hover:text-blue-500"><i class="fa-solid fa-home"></i> Home</a>
+                    <span>/</span>
+                    <a href="#" class="hover:text-blue-500">Stock</a>
+                    <span>/</span>
+                    <span class="text-gray-900">Stock Report (Supplier Wise)</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-x-hidden overflow-y-auto p-6">
+            <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-clipboard-list text-2xl text-blue-500"></i>
+                    <h3 class="text-xl font-bold text-gray-800">Stock Report (Supplier Wise)</h3>
+                </div>
+                <p class="text-gray-500 text-sm mb-6">Stock Report (Supplier Wise)</p>
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-700 font-medium">Select Supplier:</span>
+                        <select id="supplierSelect" class="border rounded px-4 py-2 w-64">
+                            <option value="">Select option</option>
+                            <option value="Sunmoon">Sunmoon</option>
+                            <option value="FOCUS">FOCUS</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="light">light</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-700 font-medium">Date:</span>
+                        <input type="date" id="reportDate" class="border rounded px-4 py-2">
+                    </div>
+                    <button id="searchButton" class="bg-blue-500 text-white px-6 py-2 rounded font-bold hover:bg-blue-600 transition">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>Search
+                    </button>
+                    <button id="printButton" class="bg-yellow-500 text-white px-6 py-2 rounded font-bold hover:bg-yellow-600 transition">
+                        <i class="fa-solid fa-print mr-2"></i>Print
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <p class="text-sm font-bold text-gray-800">Stock Date: 01-12-2017</p>
+                        <p class="text-sm text-gray-500">Print Date: 01/12/2017 10:44:35</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Copy</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">CSV</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Excel</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">PDF</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-1 px-4 rounded">Print</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200">
+                        <thead>
+                            <tr class="bg-gray-100 text-left">
+                                <th class="py-2 px-4 border-b">SL. <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Product Name <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Product Model <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Sell Price <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Supplier Price <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Quantity per carton <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">In Ctn. <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Out Ctn. <i class="fa-solid fa-sort text-gray-400"></i></th>
+                                <th class="py-2 px-4 border-b">Stock <i class="fa-solid fa-sort text-gray-400"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">1</td>
+                                <td class="py-2 px-4 border-b">Sunmoon</td>
+                                <td class="py-2 px-4 border-b">SM-379A</td>
+                                <td class="py-2 px-4 border-b">$ 230</td>
+                                <td class="py-2 px-4 border-b">$ 210</td>
+                                <td class="py-2 px-4 border-b">50</td>
+                                <td class="py-2 px-4 border-b">300</td>
+                                <td class="py-2 px-4 border-b">30</td>
+                                <td class="py-2 px-4 border-b">270</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">2</td>
+                                <td class="py-2 px-4 border-b">FOCUS</td>
+                                <td class="py-2 px-4 border-b">SF-4901</td>
+                                <td class="py-2 px-4 border-b">$ 210</td>
+                                <td class="py-2 px-4 border-b">$ 200</td>
+                                <td class="py-2 px-4 border-b">50</td>
+                                <td class="py-2 px-4 border-b">130</td>
+                                <td class="py-2 px-4 border-b">19</td>
+                                <td class="py-2 px-4 border-b">111</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">3</td>
+                                <td class="py-2 px-4 border-b">Sunmoon</td>
+                                <td class="py-2 px-4 border-b">SM-8607</td>
+                                <td class="py-2 px-4 border-b">$ 98</td>
+                                <td class="py-2 px-4 border-b">$ 90</td>
+                                <td class="py-2 px-4 border-b">120</td>
+                                <td class="py-2 px-4 border-b">215</td>
+                                <td class="py-2 px-4 border-b">30</td>
+                                <td class="py-2 px-4 border-b">185</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">4</td>
+                                <td class="py-2 px-4 border-b">FOCUS</td>
+                                <td class="py-2 px-4 border-b">SF-7662T</td>
+                                <td class="py-2 px-4 border-b">$ 210</td>
+                                <td class="py-2 px-4 border-b">$ 200</td>
+                                <td class="py-2 px-4 border-b">60</td>
+                                <td class="py-2 px-4 border-b">150</td>
+                                <td class="py-2 px-4 border-b">21</td>
+                                <td class="py-2 px-4 border-b">129</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">5</td>
+                                <td class="py-2 px-4 border-b">Sunmoon</td>
+                                <td class="py-2 px-4 border-b">SM-771</td>
+                                <td class="py-2 px-4 border-b">$ 230</td>
+                                <td class="py-2 px-4 border-b">$ 210</td>
+                                <td class="py-2 px-4 border-b">40</td>
+                                <td class="py-2 px-4 border-b">6111</td>
+                                <td class="py-2 px-4 border-b">111</td>
+                                <td class="py-2 px-4 border-b">6000</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">6</td>
+                                <td class="py-2 px-4 border-b">FOCUS</td>
+                                <td class="py-2 px-4 border-b">SF-6905</td>
+                                <td class="py-2 px-4 border-b">$ 280</td>
+                                <td class="py-2 px-4 border-b">$ 260</td>
+                                <td class="py-2 px-4 border-b">20</td>
+                                <td class="py-2 px-4 border-b">221</td>
+                                <td class="py-2 px-4 border-b">11</td>
+                                <td class="py-2 px-4 border-b">210</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">7</td>
+                                <td class="py-2 px-4 border-b">Laptop</td>
+                                <td class="py-2 px-4 border-b">VRM653</td>
+                                <td class="py-2 px-4 border-b">$ 7000</td>
+                                <td class="py-2 px-4 border-b">$ 6800</td>
+                                <td class="py-2 px-4 border-b">30</td>
+                                <td class="py-2 px-4 border-b">81</td>
+                                <td class="py-2 px-4 border-b">12</td>
+                                <td class="py-2 px-4 border-b">69</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">8</td>
+                                <td class="py-2 px-4 border-b">Sunmoon</td>
+                                <td class="py-2 px-4 border-b">SM-791</td>
+                                <td class="py-2 px-4 border-b">$ 680</td>
+                                <td class="py-2 px-4 border-b">$ 670</td>
+                                <td class="py-2 px-4 border-b">24</td>
+                                <td class="py-2 px-4 border-b">120</td>
+                                <td class="py-2 px-4 border-b">39</td>
+                                <td class="py-2 px-4 border-b">81</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">9</td>
+                                <td class="py-2 px-4 border-b">Mobile</td>
+                                <td class="py-2 px-4 border-b">GTY543</td>
+                                <td class="py-2 px-4 border-b">$ 6000</td>
+                                <td class="py-2 px-4 border-b">$ 5600</td>
+                                <td class="py-2 px-4 border-b">60</td>
+                                <td class="py-2 px-4 border-b">700</td>
+                                <td class="py-2 px-4 border-b">0</td>
+                                <td class="py-2 px-4 border-b">700</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="py-2 px-4 border-b">10</td>
+                                <td class="py-2 px-4 border-b">light</td>
+                                <td class="py-2 px-4 border-b">562675</td>
+                                <td class="py-2 px-4 border-b">$ 500</td>
+                                <td class="py-2 px-4 border-b">$ 460</td>
+                                <td class="py-2 px-4 border-b">60</td>
+                                <td class="py-2 px-4 border-b">70</td>
+                                <td class="py-2 px-4 border-b">2</td>
+                                <td class="py-2 px-4 border-b">68</td>
+                            </tr>
+                            <tr class="bg-gray-100 font-bold">
+                                <td class="py-2 px-4 border-b" colspan="6">Grand Total</td>
+                                <td class="py-2 px-4 border-b">8017</td>
+                                <td class="py-2 px-4 border-b">261</td>
+                                <td class="py-2 px-4 border-b">7756</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-between items-center mt-4 text-sm text-gray-600">
+                    <span>Showing 1 to 10 of 12 entries</span>
+                    <div class="flex space-x-1 pagination">
+                        <a href="#" class="px-3 py-1 border rounded-md hover:bg-gray-200"><i class="fa-solid fa-angle-left"></i></a>
+                        <a href="#" class="px-3 py-1 border rounded-md active">1</a>
+                        <a href="#" class="px-3 py-1 border rounded-md">2</a>
+                        <a href="#" class="px-3 py-1 border rounded-md hover:bg-gray-200"><i class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+<!-- 
+    <div class="fixed bottom-8 right-8 flex flex-col space-y-2">
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <button class="bg-green-500 hover:bg-green-600 text-white rounded-full p-3 shadow-lg">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div> -->
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stockData = [
+                { sl: 1, name: 'Sunmoon', model: 'SM-379A', sellPrice: 230, supplierPrice: 210, quantityPerCarton: 50, inCtn: 300, outCtn: 30, stock: 270 },
+                { sl: 2, name: 'FOCUS', model: 'SF-4901', sellPrice: 210, supplierPrice: 200, quantityPerCarton: 50, inCtn: 130, outCtn: 19, stock: 111 },
+                { sl: 3, name: 'Sunmoon', model: 'SM-8607', sellPrice: 98, supplierPrice: 90, quantityPerCarton: 120, inCtn: 215, outCtn: 30, stock: 185 },
+                { sl: 4, name: 'FOCUS', model: 'SF-7662T', sellPrice: 210, supplierPrice: 200, quantityPerCarton: 60, inCtn: 150, outCtn: 21, stock: 129 },
+                { sl: 5, name: 'Sunmoon', model: 'SM-771', sellPrice: 230, supplierPrice: 210, quantityPerCarton: 40, inCtn: 6111, outCtn: 111, stock: 6000 },
+                { sl: 6, name: 'FOCUS', model: 'SF-6905', sellPrice: 280, supplierPrice: 260, quantityPerCarton: 20, inCtn: 221, outCtn: 11, stock: 210 },
+                { sl: 7, name: 'Laptop', model: 'VRM653', sellPrice: 7000, supplierPrice: 6800, quantityPerCarton: 30, inCtn: 81, outCtn: 12, stock: 69 },
+                { sl: 8, name: 'Sunmoon', model: 'SM-791', sellPrice: 680, supplierPrice: 670, quantityPerCarton: 24, inCtn: 120, outCtn: 39, stock: 81 },
+                { sl: 9, name: 'Mobile', model: 'GTY543', sellPrice: 6000, supplierPrice: 5600, quantityPerCarton: 60, inCtn: 700, outCtn: 0, stock: 700 },
+                { sl: 10, name: 'light', model: '562675', sellPrice: 500, supplierPrice: 460, quantityPerCarton: 60, inCtn: 70, outCtn: 2, stock: 68 },
+            ];
+
+            const tableBody = document.getElementById('stockTableBody');
+            const searchButton = document.getElementById('searchButton');
+            const supplierSelect = document.getElementById('supplierSelect');
+            const printButton = document.getElementById('printButton');
+
+            
+            function renderTable(data) {
+                tableBody.innerHTML = '';
+                data.forEach(item => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="py-2 px-4 border-b">${item.sl}</td>
+                        <td class="py-2 px-4 border-b">${item.name}</td>
+                        <td class="py-2 px-4 border-b">${item.model}</td>
+                        <td class="py-2 px-4 border-b">$ ${item.sellPrice}</td>
+                        <td class="py-2 px-4 border-b">$ ${item.supplierPrice}</td>
+                        <td class="py-2 px-4 border-b">${item.quantityPerCarton}</td>
+                        <td class="py-2 px-4 border-b">${item.inCtn}</td>
+                        <td class="py-2 px-4 border-b">${item.outCtn}</td>
+                        <td class="py-2 px-4 border-b">${item.stock}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            
+            searchButton.addEventListener('click', () => {
+                const selectedSupplier = supplierSelect.value;
+                const filteredData = stockData.filter(item =>
+                    selectedSupplier === '' || item.name === selectedSupplier
+                );
+                renderTable(filteredData);
+            });
+
+            
+            printButton.addEventListener('click', () => {
+                window.print();
+            });
+
+            
+            renderTable(stockData);
+        });
+        document.getElementById("DashboardBtn").addEventListener("click", function () {
+            window.location.href = "Dashbaod.html";
+        });
+        document.getElementById("category-toggle").addEventListener("click", function () {
+      window.location.href = "Category.html";
+    });
+    document.getElementById("customerBtn").addEventListener("click", function () {
+            window.location.href = "customer.html";
+        });
+        document.getElementById("productBtn").addEventListener("click", function () {
+            window.location.href = "product.html";
+        });
+    </script>
+</body>
+</html>
